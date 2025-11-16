@@ -1,0 +1,352 @@
+digraph "Terraform Demo Architecture (20 Resources)" {
+	graph [bb="0,0,1704,1529.2",
+		bgcolor=white,
+		compound=true,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=14,
+		label="Terraform Demo Architecture (20 Resources)",
+		lheight=0.24,
+		lp="852,12.625",
+		lwidth=3.86,
+		nodesep=0.8,
+		pad=0.5,
+		rankdir=TB,
+		ranksep=1.2,
+		splines=ortho
+	];
+	node [fixedsize=true,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		height=1.4,
+		imagescale=true,
+		label="\N",
+		labelloc=b,
+		shape=box,
+		style=rounded,
+		width=1.4
+	];
+	edge [color="#7B8894"];
+	subgraph "cluster_VNet: sc-demo-arch-vnet (10.10.0.0/16)" {
+		graph [bb="8,281.35,975,1324.9",
+			bgcolor="#E8F4F8",
+			fontname="Sans-Serif",
+			fontsize=14,
+			label="VNet: sc-demo-arch-vnet (10.10.0.0/16)",
+			labeljust=l,
+			lheight=0.24,
+			lp="140.5,1312.3",
+			lwidth=3.46,
+			margin=25,
+			pencolor="#AEB6BE",
+			rankdir=LR,
+			shape=box,
+			style=dashed
+		];
+		subgraph "cluster_Subnet: sc-demo-arch-snet-app (10.10.1.0/24)" {
+			graph [bb="347,574.45,636,1274.7",
+				bgcolor="#E3F2FD",
+				fontname="Sans-Serif",
+				fontsize=12,
+				label="Subnet: sc-demo-arch-snet-app (10.10.1.0/24)",
+				labeljust=l,
+				lheight=0.22,
+				lp="479.5,1262.8",
+				lwidth=3.46,
+				margin=15,
+				pencolor="#AEB6BE",
+				rankdir=LR,
+				shape=box,
+				style=rounded
+			];
+			"93969b3f735346e0b0304f287992e43e"	[height=2.3,
+				image="C:\Sarfraaz\Projects\Architecture_Diagrams_Python_AI-main\Architecture_Diagrams_Python_AI-main\Arch_Diagrams\venv\Lib\site-packages\resources/\
+azure/network\network-security-groups-classic.png",
+				label="sc-demo-arch-nsg-app
+(Allow HTTP)",
+				pos="412,1153.1",
+				shape=none];
+			a1adccefa8a94ff986cd4a7b84f78925	[height=1.9,
+				image="C:\Sarfraaz\Projects\Architecture_Diagrams_Python_AI-main\Architecture_Diagrams_Python_AI-main\Arch_Diagrams\venv\Lib\site-packages\resources/\
+azure/network\network-interfaces.png",
+				label="sc-demo-arch-vm-nic",
+				pos="570,914.95",
+				shape=none];
+			"257c3f3205ec4680abb36f33349af82d"	[height=2.3,
+				image="C:\Sarfraaz\Projects\Architecture_Diagrams_Python_AI-main\Architecture_Diagrams_Python_AI-main\Arch_Diagrams\venv\Lib\site-packages\resources/\
+azure/compute\vm.png",
+				label="sc-demo-arch-vm01
+(Linux Standard_B2s)",
+				pos="567,672.25",
+				shape=none];
+			a1adccefa8a94ff986cd4a7b84f78925 -> "257c3f3205ec4680abb36f33349af82d"	[dir=forward,
+				fontcolor="#2D3436",
+				fontname="Sans-Serif",
+				fontsize=13,
+				pos="e,568.5,754.63 568.5,846.7 568.5,846.7 568.5,766.15 568.5,766.15"];
+			f50c359afc9e441e9a9c6489013b27b0	[height=1.9,
+				image="C:\Sarfraaz\Projects\Architecture_Diagrams_Python_AI-main\Architecture_Diagrams_Python_AI-main\Arch_Diagrams\venv\Lib\site-packages\resources/\
+azure/network\public-ip-addresses.png",
+				label="sc-demo-arch-vm-pip",
+				pos="571,1153.1",
+				shape=none];
+			f50c359afc9e441e9a9c6489013b27b0 -> a1adccefa8a94ff986cd4a7b84f78925	[dir=forward,
+				fontcolor="#2D3436",
+				fontname="Sans-Serif",
+				fontsize=13,
+				pos="e,570.5,983.22 570.5,1084.9 570.5,1084.9 570.5,994.73 570.5,994.73"];
+		}
+		subgraph "cluster_Subnet: sc-demo-arch-snet-db (10.10.2.0/24)" {
+			graph [bb="33,306.35,322,793.8",
+				bgcolor="#FFF3E0",
+				fontname="Sans-Serif",
+				fontsize=12,
+				label="Subnet: sc-demo-arch-snet-db (10.10.2.0/24)",
+				labeljust=l,
+				lheight=0.22,
+				lp="162.5,781.92",
+				lwidth=3.38,
+				margin=15,
+				pencolor="#AEB6BE",
+				rankdir=LR,
+				shape=box,
+				style=rounded
+			];
+			"023f8a019dd24ece8a4d7dfe2c9dae27"	[height=2.3,
+				image="C:\Sarfraaz\Projects\Architecture_Diagrams_Python_AI-main\Architecture_Diagrams_Python_AI-main\Arch_Diagrams\venv\Lib\site-packages\resources/\
+azure/network\network-security-groups-classic.png",
+				label="sc-demo-arch-nsg-db
+(Allow SQL from App)",
+				pos="98,672.25",
+				shape=none];
+			"84927bc3290445b29ec7e519abbaa981"	[height=1.9,
+				image="C:\Sarfraaz\Projects\Architecture_Diagrams_Python_AI-main\Architecture_Diagrams_Python_AI-main\Arch_Diagrams\venv\Lib\site-packages\resources/\
+azure/database\sql-servers.png",
+				label="sc-demo-arch-sqlsrv",
+				pos="257,672.25",
+				shape=none];
+			"811b5b669be24b548ba21b88819d66d1"	[height=2.3,
+				image="C:\Sarfraaz\Projects\Architecture_Diagrams_Python_AI-main\Architecture_Diagrams_Python_AI-main\Arch_Diagrams\venv\Lib\site-packages\resources/\
+azure/database\sql-databases.png",
+				label="sc-demo-arch-sqldb
+(GP_S_Gen5_2)",
+				pos="257,404.15",
+				shape=none];
+			"84927bc3290445b29ec7e519abbaa981" -> "811b5b669be24b548ba21b88819d66d1"	[dir=forward,
+				fontcolor="#2D3436",
+				fontname="Sans-Serif",
+				fontsize=13,
+				label=hosts,
+				lp="272.38,538.2",
+				pos="e,257,486.72 257,603.9 257,603.9 257,498.23 257,498.23"];
+		}
+		subgraph "cluster_App Service" {
+			graph [bb="661,574.45,950,794.55",
+				bgcolor="#F3E5F5",
+				fontname="Sans-Serif",
+				fontsize=13,
+				label="App Service",
+				labeljust=l,
+				lheight=0.23,
+				lp="702.75,782.3",
+				lwidth=0.94,
+				margin=15,
+				pencolor="#AEB6BE",
+				rankdir=LR,
+				shape=box,
+				style=rounded
+			];
+			"070c6068fa4449c38c0f06fa7f5db312"	[height=2.3,
+				image="C:\Sarfraaz\Projects\Architecture_Diagrams_Python_AI-main\Architecture_Diagrams_Python_AI-main\Arch_Diagrams\venv\Lib\site-packages\resources/\
+azure/compute\app-services.png",
+				label="sc-demo-arch-asp
+(Linux P1v3)",
+				pos="726,672.25",
+				shape=none];
+			b37c5035ab714be788bbea831211a50c	[height=2.3,
+				image="C:\Sarfraaz\Projects\Architecture_Diagrams_Python_AI-main\Architecture_Diagrams_Python_AI-main\Arch_Diagrams\venv\Lib\site-packages\resources/\
+azure/compute\app-services.png",
+				label="sc-demo-arch-webapp
+(Python 3.11)",
+				pos="885,672.25",
+				shape=none];
+		}
+		"257c3f3205ec4680abb36f33349af82d" -> "811b5b669be24b548ba21b88819d66d1"	[dir=forward,
+			fontcolor="#2D3436",
+			fontname="Sans-Serif",
+			fontsize=13,
+			label="SQL Port 1433",
+			lp="393.12,538.2",
+			pos="e,307.37,482.25 533.4,589.47 533.4,538.26 533.4,482.25 533.4,482.25 533.4,482.25 318.89,482.25 318.89,482.25"];
+		b37c5035ab714be788bbea831211a50c -> "811b5b669be24b548ba21b88819d66d1"	[dir=forward,
+			fontcolor="#2D3436",
+			fontname="Sans-Serif",
+			fontsize=13,
+			label=SQL,
+			lp="614.62,538.2",
+			pos="e,307.36,477.25 859.8,589.55 859.8,536.41 859.8,477.25 859.8,477.25 859.8,477.25 318.87,477.25 318.87,477.25"];
+	}
+	subgraph "cluster_Security & Storage" {
+		graph [bb="992,327.75,1267,504.3",
+			bgcolor="#E5F5FD",
+			fontname="Sans-Serif",
+			fontsize=12,
+			label="Security & Storage",
+			labeljust=l,
+			lheight=0.22,
+			lp="1049.1,492.43",
+			lwidth=1.36,
+			pencolor="#AEB6BE",
+			rankdir=LR,
+			shape=box,
+			style=rounded
+		];
+		"87eccde2d6f2422f8614df208719df6c"	[height=1.9,
+			image="C:\Sarfraaz\Projects\Architecture_Diagrams_Python_AI-main\Architecture_Diagrams_Python_AI-main\Arch_Diagrams\venv\Lib\site-packages\resources/\
+azure/security\key-vaults.png",
+			label="sc-demo-arch-kv01",
+			pos="1050,404.15",
+			shape=none];
+		afc5525ce4d14fe6a05d90109be14977	[height=1.9,
+			image="C:\Sarfraaz\Projects\Architecture_Diagrams_Python_AI-main\Architecture_Diagrams_Python_AI-main\Arch_Diagrams\venv\Lib\site-packages\resources/\
+azure/storage\storage-accounts.png",
+			label=scdemoarchstorage01,
+			pos="1209,404.15",
+			shape=none];
+	}
+	subgraph cluster_Monitoring {
+		graph [bb="1295,33.25,1445,512.05",
+			bgcolor="#E8F5E9",
+			fontname="Sans-Serif",
+			fontsize=13,
+			label=Monitoring,
+			labeljust=l,
+			lheight=0.23,
+			lp="1333.4,499.8",
+			lwidth=0.84,
+			margin=15,
+			pencolor="#AEB6BE",
+			rankdir=LR,
+			shape=box,
+			style=rounded
+		];
+		cf51f12f795c424db6d7dfeef25e12cc	[height=2.3,
+			image="C:\Sarfraaz\Projects\Architecture_Diagrams_Python_AI-main\Architecture_Diagrams_Python_AI-main\Arch_Diagrams\venv\Lib\site-packages\resources/\
+azure/analytics\log-analytics-workspaces.png",
+			label="sc-demo-arch-law
+(PerGB2018, 30 days)",
+			pos="1368,131.05",
+			shape=none];
+		"3fe070f595e34fa2a6e9457afec100c2"	[height=1.9,
+			image="C:\Sarfraaz\Projects\Architecture_Diagrams_Python_AI-main\Architecture_Diagrams_Python_AI-main\Arch_Diagrams\venv\Lib\site-packages\resources/\
+azure/devops\application-insights.png",
+			label="sc-demo-arch-appi",
+			pos="1368,404.15",
+			shape=none];
+		"3fe070f595e34fa2a6e9457afec100c2" -> cf51f12f795c424db6d7dfeef25e12cc	[dir=forward,
+			fontcolor="#2D3436",
+			fontname="Sans-Serif",
+			fontsize=13,
+			label=Workspace,
+			lp="1399.1,265.1",
+			pos="e,1384.8,213.47 1384.8,335.94 1384.8,335.94 1384.8,224.98 1384.8,224.98"];
+	}
+	"1e4a6c66c92b4ce28974a3471aeaaa7d"	[height=1.9,
+		image="C:\Sarfraaz\Projects\Architecture_Diagrams_Python_AI-main\Architecture_Diagrams_Python_AI-main\Arch_Diagrams\venv\Lib\site-packages\resources/\
+onprem/client\users.png",
+		label=Users,
+		pos="571,1460.8",
+		shape=none];
+	"1e4a6c66c92b4ce28974a3471aeaaa7d" -> f50c359afc9e441e9a9c6489013b27b0	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		label="SSH/RDP",
+		lp="598,1341.2",
+		pos="e,571,1221.5 571,1392.6 571,1392.6 571,1233 571,1233"];
+	"257c3f3205ec4680abb36f33349af82d" -> "87eccde2d6f2422f8614df208719df6c"	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		label=Secrets,
+		lp="763,538.2",
+		pos="e,999.76,381.25 600.6,589.64 600.6,503.61 600.6,381.25 600.6,381.25 600.6,381.25 988.24,381.25 988.24,381.25"];
+	"257c3f3205ec4680abb36f33349af82d" -> afc5525ce4d14fe6a05d90109be14977	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		label=Access,
+		lp="893.12,538.2",
+		pos="e,1192.2,472.27 567,589.68 567,554.43 567,521.25 567,521.25 567,521.25 1192.2,521.25 1192.2,521.25 1192.2,521.25 1192.2,483.78 1192.2,\
+483.78"];
+	"257c3f3205ec4680abb36f33349af82d" -> cf51f12f795c424db6d7dfeef25e12cc	[color=green,
+		dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		label=Logs,
+		lp="1547.5,404.15",
+		pos="e,1317.8,89.25 550.2,589.65 550.2,428.82 550.2,89.25 550.2,89.25 550.2,89.25 1306.3,89.25 1306.3,89.25",
+		style=dotted];
+	"257c3f3205ec4680abb36f33349af82d" -> "3fe070f595e34fa2a6e9457afec100c2"	[color=blue,
+		dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		label=Metrics,
+		lp="1120.2,538.2",
+		pos="e,1351.2,472.19 583.8,589.72 583.8,570.36 583.8,555.25 583.8,555.25 583.8,555.25 1351.2,555.25 1351.2,555.25 1351.2,555.25 1351.2,\
+483.7 1351.2,483.7",
+		style=dotted];
+	"811b5b669be24b548ba21b88819d66d1" -> cf51f12f795c424db6d7dfeef25e12cc	[color=green,
+		dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		label=Logs,
+		lp="735.5,265.1",
+		pos="e,1351.2,213.82 307.22,328.25 521.85,328.25 1351.2,328.25 1351.2,328.25 1351.2,328.25 1351.2,225.34 1351.2,225.34",
+		style=dotted];
+	b37c5035ab714be788bbea831211a50c -> "87eccde2d6f2422f8614df208719df6c"	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		label=Secrets,
+		lp="1009,538.2",
+		pos="e,999.92,427.25 910.2,589.65 910.2,518.52 910.2,427.25 910.2,427.25 910.2,427.25 988.41,427.25 988.41,427.25"];
+	b37c5035ab714be788bbea831211a50c -> afc5525ce4d14fe6a05d90109be14977	[dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		label=Blobs,
+		lp="1222.4,538.2",
+		pos="e,1225.8,472.31 935.29,644.25 1030.1,644.25 1225.8,644.25 1225.8,644.25 1225.8,644.25 1225.8,483.82 1225.8,483.82"];
+	b37c5035ab714be788bbea831211a50c -> cf51f12f795c424db6d7dfeef25e12cc	[color=green,
+		dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		label=Logs,
+		lp="1690.5,404.15",
+		pos="e,1317.7,131.25 885,589.49 885,437.94 885,131.25 885,131.25 885,131.25 1306.2,131.25 1306.2,131.25",
+		style=dotted];
+	b37c5035ab714be788bbea831211a50c -> "3fe070f595e34fa2a6e9457afec100c2"	[color=blue,
+		dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		label=Metrics,
+		lp="1621.2,538.2",
+		pos="e,1384.8,472.45 935.21,700.25 1062,700.25 1384.8,700.25 1384.8,700.25 1384.8,700.25 1384.8,483.97 1384.8,483.97",
+		style=dotted];
+	afc5525ce4d14fe6a05d90109be14977 -> cf51f12f795c424db6d7dfeef25e12cc	[color=green,
+		dir=forward,
+		fontcolor="#2D3436",
+		fontname="Sans-Serif",
+		fontsize=13,
+		label=Logs,
+		lp="1256.5,265.1",
+		pos="e,1317.7,172.25 1209,335.83 1209,267.42 1209,172.25 1209,172.25 1209,172.25 1306.2,172.25 1306.2,172.25",
+		style=dotted];
+}
